@@ -3,6 +3,7 @@
 set -ex
 
 mkdir -p ./coverage
-lcov -c -d ./src -o coverage/lcov.info.all
-lcov -r coverage/lcov.info.all '*/include/*' -o coverage/lcov.info
+# keep only the sources under ./src; files outside it, such as
+# the Lua headers, are dropped while the data is captured
+lcov -c -d ./src --no-external -o coverage/lcov.info
 # genhtml -o coverage/html coverage/lcov.info
